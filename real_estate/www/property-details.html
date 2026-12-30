@@ -1,0 +1,11 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<article class="container py-5" dir="rtl" lang="ar">
+  <a href="/properties">العودة إلى العقارات</a>
+  <h1 class="mt-4" style="color:#030957">{{ listing.listing_title | e }}</h1>
+  {% if listing.featured_image %}<img class="img-fluid rounded mb-4" src="{{ listing.featured_image | e }}" alt="{{ listing.listing_title | e }}">{% endif %}
+  <p>{{ "للبيع" if listing.listing_type == "For Sale" else "للإيجار" }}</p>
+  {% if listing.asking_price %}<p>{{ listing.asking_price | e }}</p>{% else %}<p>السعر عند الاستفسار</p>{% endif %}
+  <div style="white-space:pre-wrap">{{ listing.description | e }}</div>
+</article>
+{% endblock %}
