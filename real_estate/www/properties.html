@@ -1,0 +1,34 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<section dir="rtl" class="container py-5" lang="ar">
+  <h1 style="color:#030957">العقارات المتاحة</h1>
+  <p>استعرض العقارات المنشورة للبيع والإيجار.</p>
+  <nav class="mb-4" aria-label="نوع العقار">
+    <a class="btn btn-outline-primary" href="/properties">الكل</a>
+    <a class="btn btn-outline-primary" href="/properties?type=For%20Sale">للبيع</a>
+    <a class="btn btn-outline-primary" href="/properties?type=For%20Rent">للإيجار</a>
+    <a class="btn btn-outline-secondary" href="/tenant-portal">بوابة المستأجر</a>
+  </nav>
+  <div class="row">
+  {% for listing in listings %}
+    <div class="col-md-6 col-lg-4 mb-4">
+      <article class="card h-100">
+        {% if listing.featured_image %}<img class="card-img-top" src="{{ listing.featured_image | e }}" alt="{{ listing.listing_title | e }}" loading="lazy" style="height:220px;object-fit:cover">{% endif %}
+        <div class="card-body">
+          <p>{{ "للبيع" if listing.listing_type == "For Sale" else "للإيجار" }}</p>
+          <h2 class="h5">{{ listing.listing_title | e }}</h2>
+          {% if listing.asking_price %}<p>{{ listing.asking_price | e }}</p>{% else %}<p>السعر عند الاستفسار</p>{% endif %}
+          <a class="btn btn-primary" style="background:#030957" href="/property-details?id={{ listing.name | urlencode }}">التفاصيل</a>
+        </div>
+      </article>
+    </div>
+  {% else %}
+    <p class="col">لا توجد عقارات منشورة حاليًا.</p>
+  {% endfor %}
+  </div>
+  <nav aria-label="الصفحات">
+    {% if page > 1 %}<a class="btn btn-outline-secondary" href="?type={{ kind | urlencode }}&amp;page={{ page-1 }}">السابق</a>{% endif %}
+    {% if has_next %}<a class="btn btn-outline-secondary" href="?type={{ kind | urlencode }}&amp;page={{ page+1 }}">التالي</a>{% endif %}
+  </nav>
+</section>
+{% endblock %}
